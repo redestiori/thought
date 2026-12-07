@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Thought of Redes Tiori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 20%, #1c1a17 0%, #0d0c0b 55%, #050505 100%);
+    color: #d8c47a;
+    font-family: 'PT Serif', Georgia, serif;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 720px;
+    width: 100%;
+    padding: 60px 24px 90px;
+    text-align: center;
+  }
+
+  /* ---------- Заголовок ---------- */
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    font-weight: 400;
+    background: linear-gradient(115deg,
+      #8a5a12 0%, #f6e27a 20%, #fffbe8 34%,
+      #e0b34a 50%, #9c6f1d 66%, #ffe9a8 82%, #7a4d0c 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 26px rgba(255, 215, 120, 0.35);
+    animation: titleIn 2.2s ease-out forwards, sheen 6s linear 2.2s infinite;
+    opacity: 0;
+    margin-bottom: 34px;
+  }
+
+  @keyframes titleIn {
+    from { opacity: 0; letter-spacing: 0.35em; filter: blur(6px); }
+    to   { opacity: 1; letter-spacing: 0.06em; filter: blur(0); }
+  }
+
+  @keyframes sheen {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  hr.rule {
+    border: none;
+    height: 1px;
+    width: 55%;
+    margin: 0 auto 40px;
+    background: linear-gradient(90deg, transparent, rgba(230, 190, 90, 0.55), transparent);
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+  hr.rule.show { opacity: 1; }
+
+  /* ---------- Стих ---------- */
+  .poem {
+    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+    line-height: 1.85;
+    text-align: left;
+    white-space: pre-wrap;
+  }
+
+  /* Золотой металл */
+  .gold {
+    background: linear-gradient(115deg,
+      #8a5a12 0%, #f6e27a 22%, #fffbe8 36%,
+      #e0b34a 52%, #9c6f1d 68%, #ffe9a8 84%, #7a4d0c 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px rgba(255, 210, 110, 0.28);
+  }
+
+  /* Металлически-кровавый */
+  .blood {
+    background: linear-gradient(115deg,
+      #4a0000 0%, #b31313 22%, #ff5a4a 38%,
+      #d61a1a 54%, #6b0505 70%, #ff2f2f 86%, #3f0000 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 14px rgba(220, 30, 30, 0.45);
+  }
+
+  .poem.shimmer .gold,
+  .poem.shimmer .blood {
+    animation: flow 9s linear infinite;
+  }
+
+  @keyframes flow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: linear-gradient(180deg, #ffe9a8, #b31313);
+    box-shadow: 0 0 8px rgba(255, 200, 90, 0.8);
+    animation: blink 0.9s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .caret.done {
+    animation: fadeOut 1.2s ease forwards;
+  }
+
+  @keyframes fadeOut {
+    to { opacity: 0; }
+  }
+
+  em.italic { font-style: italic; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>the thought of Redes Tiori</h1>
+    <hr class="rule" id="rule">
+    <div class="poem" id="poem"><span class="caret" id="caret"></span></div>
+  </div>
+
+<script>
+  // Текст стиха. Каждый фрагмент — [класс, текст, курсив?]
+  // gold — золотой металл, blood — металлически-кровавый.
+  const poem = [
+    ["gold", "Один "], ["blood", "алчный"], ["gold", " король задумался,\n"],
+    ["gold", "И стало вдруг его особе интересно:\n"],
+    ["gold", "«Как живёт его народ?\n"],
+    ["gold", "И как он будет жить спустя пару столетий?»\n\n"],
+
+    ["gold", "И приказал король позвать пророка,\n"],
+    ["gold", "А если не придёт иль явится он позже срока —\n"],
+    ["blood", "казнить его и голову долой!\n\n"],
+
+    ["gold", "Пришёл пророк. Кланяется.\n\n", true],
+
+    ["gold", "«Здравствуй, мой король.\n"],
+    ["gold", "Чего изволите узнать вы у меня?\n"],
+    ["gold", "Хотите предсказание али прогноз какой?»\n\n"],
+
+    ["gold", "И говорит король пророку:\n"],
+    ["gold", "«Скажи, слуга мой, как живёт народ и как он будет жить спустя столетия — скажем, через 10? Дай прогноз».\n\n"],
+
+    ["gold", "Пророк кивнул, подумал малость и мгновение спустя\n"],
+    ["gold", "кратко и очень внятно сделал свой прогноз для короля:\n\n"],
+
+    ["gold", "«"],
+    ["blood", "Люди поглощены"], ["gold", "\n"],
+    ["gold", "стремленьем быть другого выше.\n"],
+    ["gold", "Так и живут надеждами. Увы.\n\n"],
+
+    ["gold", "Они, как звери, запертые в клетке,\n"],
+    ["gold", "все "], ["blood", "на душу берут грехи."], ["gold", "\n"],
+    ["gold", "Без зазрения совести\n"],
+    ["blood", "грызут друг другу глотки."], ["gold", "\n"],
+    ["gold", "Так было и так будет,\n"],
+    ["gold", "всем вашим убеждениям вопреки.\n"],
+    ["gold", "Ведь для вас картина маслом,\n"],
+    ["gold", "а под ней "], ["blood", "страданья, кровь"], ["gold", "\n"],
+    ["gold", "и чьи-то "], ["blood", "кости"], ["gold", ", разложенные дорожкой, по которой вы прошли.\n\n"],
+
+    ["gold", "Лишь те, чей язык явит глагол, что вознесётся в высь,\n"],
+    ["gold", "возьмут и, словно стадо, поведут других.\n\n"],
+
+    ["gold", "Пока всё стадо "], ["blood", "жрёт"], ["gold", " друг друга —\n"],
+    ["gold", "у умных будет пир.\n\n"],
+
+    ["gold", "И вас, король мой, ждёт та же участь, что и других, что в клетке бьются.\n"],
+    ["gold", "Вы жаждите всё большей власти —\n"],
+    ["blood", "она вас и убьёт"], ["gold", ", и на вашем троне станет пусто».\n\n"],
+
+    ["gold", "Не успел пророк домолвить,\n"],
+    ["gold", "но главное сказал.\n"],
+    ["blood", "Лежит теперь его безжизненное тело"], ["gold", ",\n"],
+    ["gold", "но что хотел — король узнал."]
+  ];
+
+  // Раскладываем текст на посимвольную очередь с классами
+  const queue = [];
+  poem.forEach(function (seg) {
+    const cls = seg[0], text = seg[1], italic = seg[2] || false;
+    for (const ch of text) {
+      queue.push({ ch: ch, cls: cls, italic: italic });
+    }
+  });
+
+  const poemEl = document.getElementById("poem");
+  const caret = document.getElementById("caret");
+  const rule = document.getElementById("rule");
+  const SPEED = 45;          // мс на символ — скорость печати
+  const TITLE_DELAY = 2000;  // задержка перед стихом
+
+  function typeChar(i) {
+    if (i >= queue.length) {
+      caret.classList.add("done");
+      poemEl.classList.add("shimmer");
+      return;
+    }
+    const item = queue[i];
+    const span = document.createElement("span");
+    span.className = item.cls;
+    if (item.italic) span.classList.add("italic");
+    span.textContent = item.ch;
+    poemEl.insertBefore(span, caret);
+    setTimeout(function () { typeChar(i + 1); }, SPEED);
+  }
+
+  setTimeout(function () {
+    rule.classList.add("show");
+    typeChar(0);
+  }, TITLE_DELAY);
+</script>
+</body>
+</html>
